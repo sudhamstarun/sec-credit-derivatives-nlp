@@ -34,12 +34,18 @@ This repository collects the full pipeline to crawl, preprocess, and extract str
 
 ```text
 sec-credit-derivatives-nlp/
-├── data-crawling/                  # Scrapers to download N-CSR, N-CSRS, and N-Q filings from SEC EDGAR
+├── data-crawling/
+│   ├── crawler.py, config.py, companylist.txt, findRemaining.sh
+│   ├── extractor/extract.pl        # Perl SEC filing extractor
+│   └── scripts/createScripts.pl    # Batch script generator
 ├── data-preprocessing/
-│   ├── Restructuring Scripts/      # Shell/Perl/Python utilities to reorganize the 148 GB filing corpus
-│   └── Sentence Extraction Scripts/# HTML tag cleaning and CDS sentence extraction
-├── rule-based-extraction/          # Parser to extract CDS tables into clean CSV format
-└── website/                        # Project landing page, figures, and thesis reports (docs/)
+│   ├── restructuring/              # Shell/Python scripts to reorganize the 148 GB filing corpus
+│   └── sentence-extraction/        # HTML tag cleaning and CDS sentence extraction
+├── rule-based-extraction/
+│   ├── parserExtractor.py          # Extract CDS tables into clean CSV format
+│   ├── examples/                   # Sample extracted CSVs (table1.csv – table3.csv)
+│   └── requirements.txt
+└── website/                        # Static thesis landing page, assets, images & PDF reports (docs/)
 ```
 
 ## Quick Start
@@ -57,13 +63,13 @@ pip install -r "rule-based-extraction/requirements.txt"
 
 ```bash
 # Extract sentences mentioning CDS from a filing
-python3 "data-preprocessing/Sentence Extraction Scripts/sentenceExtract.py" <filing.txt|.html>
+python3 data-preprocessing/sentence-extraction/sentenceExtract.py <filing.txt|.html>
 
 # Strip HTML tags and normalize filing text
-python3 "data-preprocessing/Sentence Extraction Scripts/HTML_Parser.py" <filing.txt|.html>
+python3 data-preprocessing/sentence-extraction/HTML_Parser.py <filing.txt|.html>
 
 # Extract structured CDS tables to CSV
-python3 "rule-based-extraction/Structured/parserExtractor.py" <filing.txt|.html>
+python3 rule-based-extraction/parserExtractor.py <filing.txt|.html>
 ```
 
 ## Reports
