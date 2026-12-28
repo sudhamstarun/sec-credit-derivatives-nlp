@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Website/images/news.svg" width="96" height="96" alt="SEC Credit Derivatives NLP" />
+<img src="website/images/news.svg" width="96" height="96" alt="SEC Credit Derivatives NLP" />
 
 # SEC Credit Derivatives NLP
 
@@ -34,12 +34,12 @@ This repository collects the full pipeline to crawl, preprocess, and extract str
 
 ```text
 sec-credit-derivatives-nlp/
-├── Data Crawling/                  # Scrapers to download N-CSR, N-CSRS, and N-Q filings from SEC EDGAR
-├── Data Preprocessing/
+├── data-crawling/                  # Scrapers to download N-CSR, N-CSRS, and N-Q filings from SEC EDGAR
+├── data-preprocessing/
 │   ├── Restructuring Scripts/      # Shell/Perl/Python utilities to reorganize the 148 GB filing corpus
 │   └── Sentence Extraction Scripts/# HTML tag cleaning and CDS sentence extraction
-├── Rule-Based Extraction Method/   # Parser to extract CDS tables into clean CSV format
-└── Website/                        # Project landing page, figures, and thesis reports (docs/)
+├── rule-based-extraction/          # Parser to extract CDS tables into clean CSV format
+└── website/                        # Project landing page, figures, and thesis reports (docs/)
 ```
 
 ## Quick Start
@@ -50,25 +50,25 @@ cd sec-credit-derivatives-nlp
 
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r "Rule-Based Extraction Method/requirements.txt"
+pip install -r "rule-based-extraction/requirements.txt"
 ```
 
 ### Run Key Scripts
 
 ```bash
 # Extract sentences mentioning CDS from a filing
-python3 "Data Preprocessing/Sentence Extraction Scripts/sentenceExtract.py" <filing.txt|.html>
+python3 "data-preprocessing/Sentence Extraction Scripts/sentenceExtract.py" <filing.txt|.html>
 
 # Strip HTML tags and normalize filing text
-python3 "Data Preprocessing/Sentence Extraction Scripts/HTML_Parser.py" <filing.txt|.html>
+python3 "data-preprocessing/Sentence Extraction Scripts/HTML_Parser.py" <filing.txt|.html>
 
 # Extract structured CDS tables to CSV
-python3 "Rule-Based Extraction Method/Structured/parserExtractor.py" <filing.txt|.html>
+python3 "rule-based-extraction/Structured/parserExtractor.py" <filing.txt|.html>
 ```
 
 ## Reports
 
-Project documentation is located in [`Website/docs/`](Website/docs/):
+Project documentation is located in [`website/docs/`](website/docs/):
 - `Project_Plan.pdf`
 - `Interim_Report.pdf`
 - `Final_Report_Data_Preprocessing.pdf`
