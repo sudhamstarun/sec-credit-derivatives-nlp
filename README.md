@@ -23,6 +23,18 @@ Before the SEC standardized fund holdings reporting in late 2016, mutual funds s
 
 This repository collects the full pipeline to crawl, preprocess, and extract structured and unstructured CDS mentions from **148 GB** of SEC filings.
 
+## Pipeline Architecture
+
+```mermaid
+flowchart LR
+    A["SEC EDGAR\n(N-CSR / N-CSRS / N-Q)"] --> B["data-crawling\n(crawler.py, extract.pl)"]
+    B --> C["data-preprocessing\n(restructuring & HTML parsing)"]
+    C --> D["rule-based-extraction\n(parserExtractor.py -> CSV)"]
+    C --> E["awesome-ner\n(BiLSTM-CRF / CRF)"]
+    D --> F["cds-search-engine\n(Flask REST API)"]
+    E --> F
+```
+
 ## Related Repositories
 
 | Repository | Purpose |
