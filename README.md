@@ -13,6 +13,8 @@
 
 *Undergraduate Computer Science Thesis — The University of Hong Kong*
 
+> **Status: Archived** — HKU undergraduate thesis (2019), preserved as a historical reference with no active maintenance.
+
 </div>
 
 ---
